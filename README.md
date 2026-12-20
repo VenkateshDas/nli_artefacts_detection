@@ -1,17 +1,46 @@
-# Detection, Evaluation and Mitigation of Language Artefacts in the Competition On Legal Information Extraction and Entailment Dataset
+# Detection, Evaluation & Mitigation of Language Artifacts in Legal NLI (COLIEE)
 
-## This REPO is still WIP. The scripts are not yet finalized.
+Master's thesis repository (Otto-von-Guericke University Magdeburg, 2023) investigating spurious language artifacts and dataset shortcuts in the [COLIEE](https://sites.ualberta.ca/~rabelo/COLIEE2024/) Legal Textual Entailment benchmark.
 
-This repository consists of the codebase for the thesis work on detecting, evaluating and mitigating the language/dataset artefacts in the legal information entailment dataset.
+Full thesis: [Thesis.pdf](Thesis.pdf)
 
-The codebase is categorized into separate folders containing Python notebooks for conducting the experiments.
+## Problem & Findings
 
-data —> This folder is a placeholder to place the datasets needed for analysis
+Neural models trained on Legal Natural Language Inference (NLI) benchmarks often exploit superficial cues (such as contradiction words and lexical overlap) rather than legal reasoning. Mathematical artifact detection and adversarial evaluation in this study revealed hidden language artifacts causing **15–20% robustness drops** on Transformer models.
 
-src/data scripts —> This folder contains scripts needed for data analysis and data preprocessing.
+To address these failure modes, the repository pairs versioned Transformer evaluation runs with targeted data-augmentation mitigation and model interpretability checks.
 
-src/detection —> This folder contains the scripts needed for artefact detection in the dataset.
+## Experimental Workflow
 
-src/evaluation —> This folder contains the scripts needed for evaluating the BERT-based models for robustness.
+```mermaid
+flowchart LR
+    Data["COLIEE Legal NLI\\nDataset"] --> Prep["Parsing & Preprocessing\\n(src/data scripts)"]
+    Prep --> Detect["Statistical Artifact Detection\\n(src/detection)"]
+    Detect --> Eval["Transformer Robustness &\\nAdversarial Evaluation (src/evaluation)"]
+    Eval --> Mitigate["Data Augmentation Mitigation\\n& Validation (src/mitigation)"]
+    Mitigate --> Interp["Model Interpretability\\n& Re-Evaluation"]
+```
 
-src/mitigation —> This folder contains the necessary scripts for data augmentation to mitigate the contradiction word and word overlap artefacts.
+## Repository Layout
+
+```text
+Thesis.pdf                     Full MSc thesis PDF
+src/
+  data scripts/                Parsing, exploratory analysis, and preprocessing notebooks
+  detection/                   Statistical language artifact detection notebooks
+  evaluation/                  BERT/Transformer robustness runs, adversarial test set, interpretability, and results
+  mitigation/                  Synthetic augmentation generation, validation, and combined datasets
+  misc/                        Baseline BiLSTM NLI experiments
+```
+
+*Note: Raw COLIEE datasets are excluded due to benchmark licensing.*
+
+## Companion Repositories
+
+- [legal_text_retrieval_coliee](https://github.com/VenkateshDas/legal_text_retrieval_coliee) — Legal information retrieval on the Japanese Civil Code (TF-IDF, BM25, word embeddings, ML ranking)
+- [nli_legal_test_coliee_ovgu](https://github.com/VenkateshDas/nli_legal_test_coliee_ovgu) — BiLSTM + Attention textual entailment models built from scratch in PyTorch
+- [Attention-Classification](https://github.com/VenkateshDas/Attention-Classification) — Technical deep-dive on Attention mechanisms for text classification and NLI
+
+## License
+
+MIT — see [LICENSE](LICENSE).
